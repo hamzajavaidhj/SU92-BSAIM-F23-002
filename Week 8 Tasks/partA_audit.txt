@@ -1,0 +1,331 @@
+
+======================================================================
+screening_panel: 9300 rows x 48 columns
+
+-- dtypes, blanks, ranges, flags
+                         dtype     n  missing  missing_pct  distinct      min      max  constant  text_but_numeric  has_negative
+column                                                                                                                         
+patient_id                str  9300        0         0.00      9000                       False             False         False
+district_code             str  9300        0         0.00        26                       False             False         False
+district_name             str  9300        0         0.00        62                       False             False         False
+visit_date                str  9300        0         0.00       469                       False             False         False
+sex                       str  9300        0         0.00         8                       False             False         False
+age_years               int64  9300        0         0.00        73        0      999     False             False         False
+age_band                  str  9300        0         0.00         4                       False             False         False
+urban_rural               str  9300        0         0.00         3                       False             False         False
+batch_id                  str  9300        0         0.00        45                       False             False         False
+smoking                   str  9300        0         0.00        12                       False             False         False
+diet_quality              str  9300        0         0.00         6                       False             False         False
+insurance                 str  8962      338         3.63         3                       False             False         False
+activity_score        float64  8856      444         4.77       925      0.0    100.0     False             False         False
+bmi                   float64  9082      218         2.34       328      3.2    118.5     False             False         False
+sbp_mmhg                int64  9300        0         0.00       135        0      214     False             False         False
+dbp_mmhg                int64  9300        0         0.00       124        8      170     False             False         False
+pulse_bpm               int64  9300        0         0.00        81       37      131     False             False         False
+glucose_mgdl          float64  9300        0         0.00      1123     53.4    193.2     False             False         False
+glucose_mmol          float64  9300        0         0.00      4260    2.964   10.721     False             False         False
+hba1c_pct             float64  6919     2381        25.60       444     -1.0     9.36     False             False          True
+chol_total_mgdl       float64  9300        0         0.00      1807     42.1    317.4     False             False         False
+hdl_mgdl              float64  9300        0         0.00       669     -2.3     92.9     False             False          True
+trig_mgdl             float64  9300        0         0.00      2336     26.0    744.7     False             False         False
+ldl_calc_mgdl         float64  9300        0         0.00      1871    -36.3    266.4     False             False          True
+creatinine_mgdl       float64  9300        0         0.00       145     0.45     2.32     False             False         False
+egfr                  float64  9300        0         0.00       962     26.1    146.2     False             False         False
+hb_gdl                float64  9300        0         0.00       107      8.4     21.2     False             False         False
+wbc_k                 float64  9300        0         0.00       967     2.78     17.7     False             False         False
+platelets_k             int64  9300        0         0.00       375       26      488     False             False         False
+alt_u                 float64  9300        0         0.00       718      4.8    199.5     False             False         False
+ast_u                 float64  9300        0         0.00       573      5.9     97.9     False             False         False
+tsh_miu               float64  9300        0         0.00       598     0.33    11.95     False             False         False
+crp_mgl               float64  9300        0         0.00      1122     0.05    43.18     False             False         False
+vitd_ngml             float64  9300        0         0.00       439    -12.2   9999.0     False             False          True
+ferritin_ngml         float64  9300        0         0.00      2172     -9.0    696.3     False             False          True
+albumin_gdl           float64  9146      154         1.66       229     2.89     5.54     False             False         False
+sodium_mmol           float64  9300        0         0.00       176    130.3    149.5     False             False         False
+potassium_mmol        float64  9300        0         0.00       238     2.75     5.54     False             False         False
+plate_well_noise      float64  9300        0         0.00      8700 -144.885  149.133     False             False          True
+machine_drift_units   float64  9300        0         0.00      7426    269.4   732.88     False             False         False
+assay_counts_raw          str  9300        0         0.00      6833                       False             False         False
+income_household_pkr    int64  9300        0         0.00      6814    33500  8509800     False             False         False
+panel_version             str  9300        0         0.00         1                        True             False         False
+consent_flag            int64  9300        0         0.00         2        0        1     False             False         False
+cohort                    str  9300        0         0.00         2                       False             False         False
+questionnaire_arm       int64  9300        0         0.00         2        0        1     False             False         False
+meds_dispensed          int64  9300        0         0.00         2        0        1     False             False         False
+diagnosis               int64  9300        0         0.00         2        0        1     False             False         False
+
+-- duplicates / key
+ {'rows': 9300, 'exact_duplicate_rows': 240, 'distinct_keys': 9000, 'rows_with_repeated_key': 600, 'surplus_rows': 300, 'keys_whose_rows_conflict': 60, 'conflict_columns': {'visit_date': 60, 'glucose_mgdl': 60, 'glucose_mmol': 60, 'sbp_mmhg': 58}}
+
+-- operator codes
+           column  code  rows    pct  share_of_column
+0      age_years   999    42  0.452             0.45
+1      hba1c_pct    -1   265  2.849             3.83
+2      vitd_ngml  9999   100  1.075             1.08
+3  ferritin_ngml    -9    74  0.796             0.80
+
+-- near-constant
+                   column  distinct          cv  top_value_share  near_constant
+0            sodium_mmol       176    0.018760           0.0187          False
+1           consent_flag         2    0.025410           0.9994           True
+2            albumin_gdl       229    0.085237           0.0130          False
+3         potassium_mmol       238    0.091268           0.0118          False
+4                 hb_gdl       107    0.111893           0.0271          False
+5    machine_drift_units      7426    0.126536           0.0006          False
+6              pulse_bpm        81    0.146790           0.0378          False
+7               sbp_mmhg       135    0.151614           0.0239          False
+8               dbp_mmhg       124    0.196635           0.0280          False
+9        chol_total_mgdl      1807    0.213513           0.0020          False
+10                   bmi       328    0.218102           0.0096          False
+11       creatinine_mgdl       145    0.218989           0.0234          False
+12          glucose_mgdl      1123    0.240200           0.0272          False
+13          glucose_mmol      4260    0.240201           0.0272          False
+14                  egfr       962    0.240345           0.0029          False
+15           platelets_k       375    0.241958           0.0081          False
+16                 wbc_k       967    0.254967           0.0042          False
+17              hdl_mgdl       669    0.260831           0.0047          False
+18             hba1c_pct       444    0.261530           0.0383          False
+19         ldl_calc_mgdl      1871    0.358987           0.0019          False
+20        activity_score       925    0.392086           0.0035          False
+21                 ast_u       573    0.394085           0.0067          False
+22             trig_mgdl      2336    0.430525           0.0018          False
+23               tsh_miu       598    0.475026           0.0061          False
+24                 alt_u       718    0.485365           0.0054          False
+25         ferritin_ngml      2172    0.692888           0.0080          False
+26  income_household_pkr      6814    0.868483           0.0008          False
+27               crp_mgl      1122    0.931986           0.0042          False
+28     questionnaire_arm         2    1.001345           0.5006          False
+29             age_years        73    1.354265           0.0430          False
+30        meds_dispensed         2    1.628386           0.7261          False
+31             diagnosis         2    1.694246           0.7416          False
+32             vitd_ngml       439    8.025803           0.0108          False
+33      plate_well_noise      8700  253.189470           0.0004          False
+
+======================================================================
+lab_batches: 39 rows x 7 columns
+
+-- dtypes, blanks, ranges, flags
+                     dtype   n  missing  missing_pct  distinct   min   max  constant  text_but_numeric  has_negative
+column                                                                                                             
+batch_id              str  39        0          0.0        38                 False             False         False
+machine               str  39        0          0.0         6                 False             False         False
+lab_site              str  39        0          0.0         4                 False             False         False
+calibration_date      str  39        0          0.0        34                 False             False         False
+offset_units      float64  39        0          0.0        37 -3.26  2.94     False             False          True
+technician            str  39        0          0.0         5                 False             False         False
+plate_rows          int64  39        0          0.0         9     8    16     False             False         False
+
+-- duplicates / key
+ {'rows': 39, 'exact_duplicate_rows': 1, 'distinct_keys': 38, 'rows_with_repeated_key': 2, 'surplus_rows': 1, 'keys_whose_rows_conflict': 0, 'conflict_columns': {}}
+
+-- operator codes
+ Empty DataFrame
+Columns: [column, code, rows, pct, share_of_column]
+Index: []
+
+-- near-constant
+          column  distinct         cv  top_value_share  near_constant
+0    plate_rows         9   0.208533           0.2051          False
+1  offset_units        37  13.302873           0.0513          False
+
+======================================================================
+district_health: 25 rows x 12 columns
+
+-- dtypes, blanks, ranges, flags
+                  dtype   n  missing  missing_pct  distinct      min       max  constant  text_but_numeric  has_negative
+column                                                                                                                 
+code               str  25        0          0.0        25                        False             False         False
+district           str  25        0          0.0        25                        False             False         False
+population       int64  25        0          0.0        25   468000  10966000     False             False         False
+households       int64  25        0          0.0        25    76721   1566571     False             False         False
+area_km2       float64  25        0          0.0        25   1180.0   95677.6     False             False         False
+lon            float64  25        0          0.0        24  66.4133   73.5282     False             False         False
+lat            float64  25        0          0.0        25  25.9456   35.0345     False             False         False
+income_pc_usd    int64  25        0          0.0        21     2600     13400     False             False         False
+clinics          int64  25        0          0.0        20        4        76     False             False         False
+screened         int64  25        0          0.0        25    19049    541912     False             False         False
+diagnosed        int64  25        0          0.0        25     4633    136257     False             False         False
+staff_per_10k  float64  25        0          0.0        23     2.69      19.8     False             False         False
+
+-- duplicates / key
+ {'rows': 25, 'exact_duplicate_rows': 0, 'distinct_keys': 25, 'rows_with_repeated_key': 0, 'surplus_rows': 0, 'keys_whose_rows_conflict': 0, 'conflict_columns': {}}
+
+-- operator codes
+ Empty DataFrame
+Columns: [column, code, rows, pct, share_of_column]
+Index: []
+
+-- near-constant
+           column  distinct        cv  top_value_share  near_constant
+0            lon        24  0.036286             0.08          False
+1            lat        25  0.108307             0.04          False
+2  income_pc_usd        21  0.343770             0.08          False
+3  staff_per_10k        23  0.416201             0.08          False
+4       area_km2        25  0.603667             0.04          False
+5        clinics        20  0.886893             0.12          False
+6     households        25  1.041914             0.04          False
+7     population        25  1.060218             0.04          False
+8       screened        25  1.066500             0.04          False
+9      diagnosed        25  1.068022             0.04          False
+
+-- missingness mechanism
+            column  missing  missing_pct       depends_most_on      d             mechanism
+0       hba1c_pct     2381        25.60          glucose_mmol -0.970              not MCAR
+1  activity_score      444         4.77               crp_mgl  0.121  consistent with MCAR
+2             bmi      218         2.34  income_household_pkr -0.176  consistent with MCAR
+3     albumin_gdl      154         1.66       creatinine_mgdl -0.208              not MCAR 
+(d compares raw blanks only; operator codes are removed later, see Part B)
+
+-- twin / derived columns
+ {'pairs': [('glucose_mgdl', 'glucose_mmol', 0.999999), ('chol_total_mgdl', 'ldl_calc_mgdl', 0.965493)], 'dependent': [('glucose_mgdl', 0.00116583), ('glucose_mmol', 0.00116583), ('chol_total_mgdl', 0.00122694), ('hdl_mgdl', 0.00426541), ('trig_mgdl', 0.00395101), ('ldl_calc_mgdl', 0.00119084)], 'n_pairs': 2, 'n_dependent': 6}
+
+-- sex: 8 spellings
+ sex
+F         3664
+M         3521
+Female     477
+Male       456
+f          364
+m          352
+ F         240
+M          226
+
+-- smoking: 12 spellings
+ smoking
+never         4333
+current       1714
+former        1392
+Never          457
+NEVER          359
+non-smoker     247
+Current        210
+Former         163
+CURRENT        134
+FORMER         129
+smoker          83
+ex-smoker       79
+
+-- diet_quality: 6 spellings
+ diet_quality
+fair     3969
+poor     2738
+good     2072
+fair      255
+poor      154
+good      112
+
+-- district_code: 26 spellings
+ district_code
+D17     1774
+D09     1102
+D24      994
+D11      662
+d13      565
+D13      564
+D02      312
+D10      309
+D19      302
+D23      277
+D08      268
+D01      264
+D18      257
+D12      221
+D22      197
+D03      182
+D21      175
+D20      136
+D15      128
+D16      102
+D05      101
+D06       97
+D 20      91
+D04       86
+D14       73
+D07       61
+
+-- district_name: 62 spellings
+ district_name
+Qilabad            1646
+Mehrabad           1052
+Ilyaspur           1035
+Zhobara             936
+Kotla               624
+Jandran             288
+Bareli              286
+Wanadar             255
+Ashkan              245
+Tarmak              214
+Lashkar             204
+Virkabad            182
+Ushkan              165
+Chakwa              165
+Sibbi East          141
+SIBBI EAST          141
+Qilabad             128
+Orakcha             118
+Panjgora             97
+Emnabad              94
+Farwan               93
+rohtas west          82
+Rohtas  West         81
+Rohtas West          79
+Dirgah               78
+Mehrabad             77
+Nawabsar             71
+Ilyaspur             67
+Zhobara              58
+Gulrez               56
+haripur north        51
+Haripur  North       50
+Haripur North        49
+HARIPUR NORTH        49
+Haripur-North        49
+Kotla                38
+Bareli               26
+Wanadar              22
+Jandran              21
+Ashkan               19
+Lashkar              17
+Chakwa               17
+Virkabad             15
+Tarmak               13
+Sibbi East           10
+Orakcha              10
+SIBBI EAST           10
+Ushkan               10
+Dirgah                8
+Emnabad               7
+haripur north         6
+Panjgora              5
+rohtas west           5
+Gulrez                5
+Rohtas West           5
+Rohtas  West          5
+Haripur-North         4
+HARIPUR NORTH         4
+Farwan                4
+Haripur North         3
+Haripur  North        3
+Nawabsar              2
+
+-- machine labels
+ machine
+Architect-ci4100    11
+Cobas-c702          10
+Cobas-c501           9
+Alinity-ci           7
+cobas c501           1
+COBAS-C501           1
+
+-- joins
+codes as filed matching register as filed: 8600
+after repair: 9300 of 9300; clean: 9000 of 9000
+register codes equal GeoJSON codes: True
+
+-- denominators (range before dividing)
+      population  screened  diagnosed
+min      468000     19049       4633
+max    10966000    541912     136257
+sum    57857000   2953788     766027
+pooled rate: 0.2593
+prevalence as filed / clean: 0.2584 0.259

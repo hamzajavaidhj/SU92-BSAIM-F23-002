@@ -1,0 +1,15 @@
+target,n,honest,leaked,gap,chance
+questionnaire_arm,100,0.468,0.692,0.224,0.5
+questionnaire_arm,200,0.495,0.601,0.106,0.5
+questionnaire_arm,400,0.452,0.5615,0.1095,0.5025
+questionnaire_arm,800,0.4803,0.558,0.0777,0.5012
+questionnaire_arm,1600,0.4971,0.5454,0.0484,0.5019
+questionnaire_arm,3200,0.4882,0.5324,0.0442,0.5016
+questionnaire_arm,9000,0.4951,0.5238,0.0286,0.5017
+diagnosis,100,0.852,0.841,-0.011,0.74
+diagnosis,200,0.818,0.8235,0.0055,0.74
+diagnosis,400,0.8242,0.826,0.0018,0.74
+diagnosis,800,0.8436,0.8426,-0.001,0.7412
+diagnosis,1600,0.8504,0.8492,-0.0011,0.7412
+diagnosis,3200,0.862,0.8629,0.0008,0.7409
+diagnosis,9000,0.8603,0.861,0.0007,0.741
