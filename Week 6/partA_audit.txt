@@ -1,0 +1,64 @@
+
+=== district_grid (raw): 25 rows ===
+dtypes:
+code                       str
+district                   str
+zone                       str
+population               int64
+households               int64
+area_km2               float64
+lon                    float64
+lat                    float64
+income_pc_usd            int64
+electrification_pct        str
+solar_kw_installed       int64
+outages                  int64
+outage_minutes           int64
+key ['code'] unique: False | duplicate keys: 1 | identical rows: 0
+blank values: {'electrification_pct': 3}
+-1 sentinels: {'outage_minutes': 2}
+electrification sample: <StringArray>
+['77.9', '80.7', '85.0', '88.1%', '88.7', '79.6']
+Length: 6, dtype: str
+persons per household: 5.7 to 5939.56
+ranges of divisors: {'population': (np.int64(468000), np.int64(10966000)), 'households': (np.int64(76721), np.int64(1566571)), 'area_km2': (np.float64(16745.7), np.float64(95677.6))} | outages: (3234, 63237)
+
+=== grid_daily (raw): 3061 rows ===
+dtypes:
+date                  str
+zone                  str
+cumulative_mwh    float64
+peak_load_mw      float64
+outage_minutes      int64
+key ['date', 'zone'] unique: False | duplicate keys: 15 | identical rows: 12
+blank values: {}
+-1 sentinels: {'peak_load_mw': 46}
+
+span 2025-04-01 -> 2026-09-11: 529 days x 6 zones = 3174 slots
+audit_index P1: {'dtype_ok': True, 'monotonic': True, 'n_rows': 517, 'n_duplicated': 0, 'n_missing': 12, 'missing_dates': ['2025-04-22 00:00:00', '2025-05-22 00:00:00', '2025-10-24 00:00:00', '2025-12-01 00:00:00', '2025-12-16 00:00:00', '2026-01-02 00:00:00', '2026-01-03 00:00:00', '2026-02-01 00:00:00', '2026-04-22 00:00:00', '2026-06-15 00:00:00', '2026-08-06 00:00:00', '2026-08-26 00:00:00'], 'span': ('2025-04-01 00:00:00', '2026-09-11 00:00:00'), 'partial_tail': True, 'tail_period': '2026-09', 'tail_count': 11}
+audit_index P2: {'dtype_ok': True, 'monotonic': True, 'n_rows': 508, 'n_duplicated': 0, 'n_missing': 21, 'missing_dates': ['2025-04-23 00:00:00', '2025-04-26 00:00:00', '2025-05-24 00:00:00', '2025-06-05 00:00:00', '2025-06-26 00:00:00', '2025-07-02 00:00:00', '2025-07-17 00:00:00', '2025-07-26 00:00:00', '2025-10-17 00:00:00', '2025-10-28 00:00:00', '2025-11-27 00:00:00', '2025-12-24 00:00:00'], 'span': ('2025-04-01 00:00:00', '2026-09-11 00:00:00'), 'partial_tail': True, 'tail_period': '2026-09', 'tail_count': 11}
+audit_index P3: {'dtype_ok': True, 'monotonic': True, 'n_rows': 514, 'n_duplicated': 0, 'n_missing': 15, 'missing_dates': ['2025-06-07 00:00:00', '2025-06-13 00:00:00', '2025-06-18 00:00:00', '2025-09-26 00:00:00', '2025-10-30 00:00:00', '2025-11-15 00:00:00', '2026-01-18 00:00:00', '2026-02-13 00:00:00', '2026-03-19 00:00:00', '2026-03-20 00:00:00', '2026-05-19 00:00:00', '2026-05-28 00:00:00'], 'span': ('2025-04-01 00:00:00', '2026-09-11 00:00:00'), 'partial_tail': True, 'tail_period': '2026-09', 'tail_count': 11}
+audit_index P4: {'dtype_ok': True, 'monotonic': True, 'n_rows': 505, 'n_duplicated': 0, 'n_missing': 24, 'missing_dates': ['2025-04-04 00:00:00', '2025-04-22 00:00:00', '2025-05-12 00:00:00', '2025-05-21 00:00:00', '2025-05-27 00:00:00', '2025-05-30 00:00:00', '2025-06-03 00:00:00', '2025-06-13 00:00:00', '2025-07-01 00:00:00', '2025-08-11 00:00:00', '2025-08-15 00:00:00', '2025-09-05 00:00:00'], 'span': ('2025-04-01 00:00:00', '2026-09-11 00:00:00'), 'partial_tail': True, 'tail_period': '2026-09', 'tail_count': 11}
+audit_index P5: {'dtype_ok': True, 'monotonic': True, 'n_rows': 493, 'n_duplicated': 0, 'n_missing': 36, 'missing_dates': ['2025-05-01 00:00:00', '2025-05-10 00:00:00', '2025-05-25 00:00:00', '2025-05-31 00:00:00', '2025-06-21 00:00:00', '2025-07-06 00:00:00', '2025-07-22 00:00:00', '2025-07-27 00:00:00', '2025-07-28 00:00:00', '2025-09-23 00:00:00', '2025-11-15 00:00:00', '2025-12-19 00:00:00'], 'span': ('2025-04-01 00:00:00', '2026-09-11 00:00:00'), 'partial_tail': True, 'tail_period': '2026-09', 'tail_count': 11}
+audit_index P6: {'dtype_ok': True, 'monotonic': True, 'n_rows': 509, 'n_duplicated': 0, 'n_missing': 20, 'missing_dates': ['2025-04-04 00:00:00', '2025-04-06 00:00:00', '2025-04-15 00:00:00', '2025-05-11 00:00:00', '2025-05-15 00:00:00', '2025-06-21 00:00:00', '2025-08-30 00:00:00', '2025-09-08 00:00:00', '2025-09-19 00:00:00', '2025-11-03 00:00:00', '2025-11-22 00:00:00', '2025-12-07 00:00:00'], 'span': ('2025-04-01 00:00:00', '2026-09-11 00:00:00'), 'partial_tail': True, 'tail_period': '2026-09', 'tail_count': 11}
+never reported per zone: {'P1': 12, 'P2': 21, 'P3': 15, 'P4': 24, 'P5': 36, 'P6': 20}
+
+P1 June 2026 energy, end-of-day readings (31 May -> 30 Jun): 1,199,207 MWh
+P1 June 2026 energy, 1 Jun -> 1 Jul readings (TASKS.md anchor): 1,200,239 MWh
+P1 June 2026 if the column is summed: 574,845,315 MWh (479x too big)
+
+=== generation_mix (raw): 162 rows ===
+dtypes:
+month          str
+source         str
+subsource      str
+mwh          int64
+key ['month', 'source', 'subsource'] unique: True | duplicate keys: 0 | identical rows: 0
+blank values: {}
+-1 sentinels: {}
+parts: 144 | largest |parts - total|: 2 MWh | all rows / parts = 200.0%
+
+GeoJSON join: 24 matched, 0 unmatched
+persons/household 5.70-7.36 | electrification 66.6-90.3
+usable outage_minutes: 22 districts, mean interruption 77-214 min
+All anchor checks passed.
