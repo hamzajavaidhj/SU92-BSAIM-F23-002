@@ -1,0 +1,22 @@
+Daily series 2024-04-01 to 2025-09-11, 13 days never recorded
+
+B1
+  window    raw_sd  smoothed_sd  variation_removed_pct  periods_lost_each_end
+      7 6830.2238    4704.4100                   31.1                      3
+     28 6830.2238    4496.3457                   34.2                     14
+     91 6830.2238    4211.9747                   38.3                     45
+7 removes the weekly cycle; 28 also flattens monthly movement; 91 flattens the season. Chosen: 7, centred.
+
+B2  raw 113710 | fortnight median 24771
+14d centred mean   33382
+14d centred median 24780
+EWMA span=14       38229
+
+B3  weekly peak-to-trough 7,598 sessions/day
+largest residual 2024-11-29 = 74,704
+period=365 cannot run: x must have 2 complete cycles requires 730 observations. x only has 529 observation(s)
+
+B4  minimum: trailing 2024-05-23, centred 2024-05-08, lag 15 d, half-window 15
+
+B5  60 combinations: rising 34, falling 26
+(window = length of the date span fitted, starting on the 1st of each of the first 12 months)

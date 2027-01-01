@@ -1,0 +1,6 @@
+# Part B written answers (numbers are in partB_output.txt)
+1. **Window.** 7 days removes the weekly cycle (31.1% of variation, 3 days lost at each end). 28 days also flattens movement within a month (34.2%, 14 lost). 91 days flattens the season (38.3%, 45 lost). I use 7.
+2. **Black Friday (raw 113,710).** Centred mean 33,382, centred median 24,780, EWMA (span 14, uses past data only) 38,229. Dashboard: EWMA, because it reacts at once and needs no future data. Quarterly report: median, because one day does not distort the trend (label the spike separately).
+3. **Decomposition.** Weekly peak-to-trough 7,598 sessions/day; largest residual 29 Nov 2024. period=365 cannot be run: statsmodels needs 730 days and there are 529. With two full years, the annual pattern would move from resid/trend into seasonal.
+4. **Lag.** 15 days, equal to the half-window. A live dashboard can only show the trailing mean; caption: "31-day trailing mean; turning points appear about 15 days late".
+5. **Window as claim.** 34 rising, 26 falling. A Lie Factor needs one agreed effect in the data as its denominator. Choosing the window changes that effect itself, so there is no fixed reference. The honest substitute is to report the result across all windows and declare the chosen one.

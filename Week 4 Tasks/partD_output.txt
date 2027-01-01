@@ -1,0 +1,12 @@
+growth 42.8 weekend 34.6 peak Sat 20 cats {'Audio & Imaging': 23.4, 'Computing': 18.2, 'Lifestyle': 20.3, 'Mobile': 38.1} max share gap 0.23
+       category subcategory  net_revenue_pkr_m  share
+Audio & Imaging       Audio             256.54  14.98
+Audio & Imaging     Cameras             102.16   5.97
+Audio & Imaging      Drones              41.30   2.41
+      Computing     Laptops             311.99  18.22
+      Lifestyle    Footwear             188.15  10.99
+      Lifestyle   Wearables             160.29   9.36
+         Mobile Accessories             228.24  13.33
+         Mobile      Phones             423.77  24.75
+{'raw_rows': 12670, 'iso_rows': 9019, 'dmy_rows': 3651, 'device_labels_before': 6, 'device_labels_after': 3, 'duplicates_removed': 286, 'sentinels': 287, 'missing_hours': 312, 'missing_days': 13, 'days_with_sentinel': 222, 'min_valid_hours': 21, 'sum_raw_valid': 11727160.0, 'sum_scaled': 12001705.17504235}
+{'dtype_ok': True, 'monotonic': True, 'n_rows': 12384, 'n_duplicated': 0, 'n_missing': 312, 'missing_dates': ['2024-05-18 00:00:00', '2024-05-18 01:00:00', '2024-05-18 02:00:00', '2024-05-18 03:00:00', '2024-05-18 04:00:00', '2024-05-18 05:00:00', '2024-05-18 06:00:00', '2024-05-18 07:00:00', '2024-05-18 08:00:00', '2024-05-18 09:00:00', '2024-05-18 10:00:00', '2024-05-18 11:00:00'], 'span': ('2024-04-01 00:00:00', '2025-09-11 23:00:00'), 'partial_tail': False, 'tail_period': '2025-09-11', 'tail_count': 24}

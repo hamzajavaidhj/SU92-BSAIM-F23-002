@@ -1,0 +1,3 @@
+C1a touch flags: 130.98 % total, 1105 multi-touch. NOT exclusive: no pie; separate bars only.
+C1b shares_eight: exclusive, sums to 100, whole = top-8 net revenue. Pie legal; bar better.
+C1c 2025Q4 premium 228.0/600.0: exclusive, meaningful whole. Pie or bar legal, IF share is the question (for 'is premium growing?' show amounts).
