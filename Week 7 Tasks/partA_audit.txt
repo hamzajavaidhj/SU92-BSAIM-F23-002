@@ -1,0 +1,233 @@
+
+======================================================================
+RAW AUDIT: district_transit.csv  (25 rows, 13 columns)
+======================================================================
+code                       str
+district                   str
+population               int64
+households               int64
+area_km2               float64
+lon                    float64
+lat                    float64
+income_pc_usd            int64
+stops                    int64
+road_km                float64
+boardings_annual         int64
+fare_concession_pct    float64
+vehicles_registered      int64
+duplicate full rows: 0
+duplicates on key ['code']: 0
+missing cells: 0
+numeric ranges:
+                             min           max
+population           468000.0000  1.096600e+07
+households            76721.0000  1.566571e+06
+area_km2               1180.0000  9.567760e+04
+lon                      66.4133  7.352820e+01
+lat                      25.9456  3.503450e+01
+income_pc_usd          2600.0000  1.340000e+04
+stops                    35.0000  2.963000e+03
+road_km                  -1.0000  4.586000e+03
+boardings_annual      14551.0000  1.774201e+08
+fare_concession_pct       0.3260  3.850000e+01
+vehicles_registered   34419.0000  9.510080e+05
+GeoJSON features matched as filed: 22 of 24
+register codes with no feature: ['D 20', 'D00', 'd13']
+districts under 1 boarding per resident per year: ['D05', 'D15', 'D23']
+after repair: features matched 24 of 24
+population 57,857,000 | households 8,908,512
+boardings 873,564,130 | per 1,000: 4,683 to 30,655, pooled 15,099
+
+======================================================================
+RAW AUDIT: routes.csv  (36 rows, 12 columns)
+======================================================================
+route_id                    str
+mode                        str
+corridor                    str
+length_km               float64
+stops                     int64
+fleet                     int64
+districts_served            str
+boardings_annual          int64
+punctuality_pct         float64
+crowding_index          float64
+cost_recovery_pct       float64
+subsidy_pkr_per_trip    float64
+duplicate full rows: 0
+duplicates on key ['route_id']: 0
+missing cells: 0
+numeric ranges:
+                            min           max
+length_km                  11.0  4.710000e+01
+stops                       8.0  3.300000e+01
+fleet                       6.0  6.900000e+01
+boardings_annual      3191272.0  1.381480e+08
+punctuality_pct            62.9  9.990000e+02
+crowding_index              0.4  1.320000e+00
+cost_recovery_pct           0.0  6.630000e+01
+subsidy_pkr_per_trip       12.9  5.090000e+01
+mode labels as filed:
+mode
+Bus                  22
+Metro                 4
+Ferry                 4
+BRT                   3
+brt                   2
+Bus Rapid Transit     1
+
+======================================================================
+FILTER DOUBLE COUNT (routes by districts_served)
+======================================================================
+network total 873,564,820 | attributed 2,704,739,571 = 3.096x | 28 of 36 routes in >1 district, mean 2.56, max 4
+routes total minus register total: 690 boardings (reported, not smoothed)
+routes per mode:
+mode
+Bus      22
+BRT       6
+Metro     4
+Ferry     4
+punctuality usable 33 of 36, 62.9 to 98.8
+
+======================================================================
+RAW AUDIT: ridership_daily.csv  (2159 rows, 7 columns)
+======================================================================
+date                 str
+mode                 str
+trips_scheduled    int64
+trips_operated     int64
+trips_on_time      int64
+boardings          int64
+delay_minutes      int64
+duplicate full rows: 23
+duplicates on key ['date', 'mode']: 23
+missing cells: 0
+numeric ranges:
+                     min        max
+trips_scheduled    175.0     9479.0
+trips_operated     170.0     9428.0
+trips_on_time      137.0     7069.0
+boardings        28706.0  1460461.0
+delay_minutes      171.0    32900.0
+non-ISO dates: 385; a month-first parse fails on 230 and silently changes the day for some of the rest
+re-submitted rows by mode and month:
+mode  date   
+Bus   2026-05    30
+12-month boardings 845,531,940 (with duplicates 864,127,819, +2.20%)
+impossible rows:
+      date  mode  trips_scheduled  trips_operated  trips_on_time  boardings  delay_minutes
+2026-04-21   BRT             2190            2106           2115     728457           3366
+2026-09-20   BRT             1531            1503           1520     451173           2155
+2026-05-16   BRT             1896            1843           1861     619776           2617
+2025-06-14 Metro             1228            1214           1224     656225            739
+2026-04-12 Ferry              199             199            202      37319            410
+2025-08-26 Metro             1605            1566           1587     774290            908
+2026-01-23 Ferry              292             291            295      52245            578
+calendar 2025-04-01 to 2026-09-30: 548 days, 2192 slots, 63 never filed
+mode
+Ferry    22
+Bus      19
+Metro    18
+BRT       4
+longest gap (days, mode, from, to): (14, 'Metro', datetime.date(2026, 2, 9), datetime.date(2026, 2, 22))
+slots filed from 2026-09-22: 18 of 36
+last filing per mode:
+mode
+BRT      2026-09-30
+Bus      2026-09-21
+Ferry    2026-09-21
+Metro    2026-09-30
+
+======================================================================
+RAW AUDIT: fare_revenue.csv  (288 rows, 5 columns)
+======================================================================
+month            str
+mode             str
+ticket_type      str
+trips          int64
+revenue_pkr    int64
+duplicate full rows: 0
+duplicates on key ['month', 'mode', 'ticket_type']: 0
+missing cells: 0
+numeric ranges:
+                   min           max
+trips          56946.0  2.695075e+07
+revenue_pkr  2271614.0  1.312697e+09
+
+======================================================================
+DRILL-DOWN: do ticket types add up to 'All tickets'?
+======================================================================
+trips: 216 parts, 72 totals, every row = 200.0%, reconciles=True
+revenue_pkr: 216 parts, 72 totals, every row = 200.0%, reconciles=True
+journeys 934,051,014 | revenue 36,669,953,119 PKR | mean fare 39.3 PKR
+boardings / journeys: 1.305
+journeys by month:
+month
+2025-04    48156070
+2025-05    48421073
+2025-06    45114642
+2025-07    45885227
+2025-08    44928454
+2025-09    44537398
+2025-10    48387462
+2025-11    48652495
+2025-12    53968133
+2026-01    56935978
+2026-02    54010803
+2026-03    60145789
+2026-04    58561654
+2026-05    58482207
+2026-06    54953550
+2026-07    55538297
+2026-08    53998064
+2026-09    53373718
+
+======================================================================
+CROSS-FILE CHECK
+======================================================================
+register 873,564,130 vs returns 845,531,940: returns cover 96.8% (the rest is unfiled days)
+
+======================================================================
+CHANNEL PLAN (Task D)
+======================================================================
+conflicts: {}
+redundant: {'boardings per 1,000 residents': ['x', 'lightness'], 'mode': ['y', 'hue', 'shape']}
+positional: {'x': ['on-time change', 'on-time %', 'boardings per 1,000 residents', 'PKR change'], 'y': ['component', 'mode', 'district', 'cause']}
+channels_used: {'x': ['on-time change', 'on-time %', 'boardings per 1,000 residents', 'PKR change'], 'y': ['component', 'mode', 'district', 'cause'], 'hue': ['mode'], 'shape': ['mode'], 'lightness': ['boardings per 1,000 residents']}
+ok: True
+
+======================================================================
+PALETTE CHECK
+======================================================================
+deutan simulation
+  #0072B2  ->  #3B67B1
+  #D55E00  ->  #9E8C00
+  #009E73  ->  #8A8676
+  #332288  ->  #003286
+worst pair: (2, 3, '#D55E00', '#009E73', 11.01145768240303)
+protan simulation
+  #0072B2  ->  #5375B5
+  #D55E00  ->  #817100
+  #009E73  ->  #9A9271
+  #332288  ->  #00398B
+worst pair: (2, 3, '#D55E00', '#009E73', 12.951176674005666)
+Four modes: each is also direct-labelled and has its own marker (redundant coding).
+Map colour map: Greys (single-hue lightness).
+
+======================================================================
+DECISIONS
+======================================================================
+    file                                                         what                                                                     how                                                                                               rule  rows
+register        District codes with wrong case or a space (d13, D 20)                                      GeoJSON join matched only 22 of 24                                                               Repair: upper-case and remove spaces     2
+register Extra row D00 'Qilabad Capital Territory' (2,890,000 people) 25 rows but 24 features; D00 has no polygon and overlaps Qilabad's area Drop from all district sums (not a federation district). Saved to clean/excluded_register_rows.csv     1
+register                      fare_concession_pct filed as a fraction                      range check: values below 1 beside values of 20-43                                                                            Repair: multiply by 100     4
+register                          boardings_annual filed in thousands                       boardings / population < 1 (others are 4.7 to 31)                           Repair: multiply by 1,000 (total then agrees with routes.csv within 700)     3
+register                                                 road_km = -1                                             a length cannot be negative                                                      Set to missing (true value unknown); row kept     2
+  routes  One mode written three ways (BRT / brt / Bus Rapid Transit)                               value_counts() shows 6 labels for 4 modes                                                                             Repair: map all to BRT     3
+  routes                                        punctuality_pct = 999                                          a percentage cannot exceed 100                                                            Code, not a measurement: set to missing     3
+  routes                                      cost_recovery_pct = 0.0        a route carrying millions of boardings cannot collect zero fares                                                            Code, not a measurement: set to missing     2
+   daily                    Dates written DD/MM/YYYY among YYYY-MM-DD             regex on the text; month-first parsing fails on 230 of them                                                    Repair: parse each format explicitly, day first   385
+   daily                       Returns submitted twice (Bus, 2026-05)                         all seven columns identical after parsing dates                                                                               Drop the second copy    30
+   daily                        More departures on time than operated                                   row-wise comparison of the two counts            Keep the row and its boardings; leave it out of punctuality (the true count is unknown)     7
+   daily                   Days nobody filed (absent rows, not zeros)                          compared rows with a full date x mode calendar                            Do not fill or zero; list in clean/unfiled_slots.csv and mark on charts    63
+   daily          September 2026 is partial: two modes stopped filing                  last filing date per mode; 18 of 36 slots from 22 Sept                           Keep rows; exclude the month from comparisons and draw it as provisional   102
+   fares         Published total 'All tickets' filed beside its parts                                    summing every row gives exactly 200%                                              Remove total rows (after confirming parts equal them)    72
