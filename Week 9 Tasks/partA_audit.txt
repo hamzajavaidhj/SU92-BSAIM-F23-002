@@ -1,0 +1,9 @@
+Matrix 1 honest {'n': 1400, 'p': 13, 'nan_columns': [], 'constant_columns': ['intercept'], 'rank': 13, 'deficiency': 0, 'cond_X': np.float64(2517965.750314765), 'cond_XtX': np.float64(6340151519758.198), 'digits_lost_XtX': np.float64(12.802099636968258)}
+Matrix 2 all dummies {'n': 1400, 'p': 14, 'nan_columns': [], 'constant_columns': ['intercept'], 'rank': 13, 'deficiency': 1, 'cond_X': np.float64(2.696211724620702e+21), 'cond_XtX': np.float64(7.269557663982141e+42), 'digits_lost_XtX': 16.0}
+Matrix 3 components {'n': 1400, 'p': 4, 'nan_columns': [], 'constant_columns': ['intercept'], 'rank': 4, 'deficiency': 0, 'cond_X': np.float64(76847.4653574675), 'cond_XtX': np.float64(5905532931.867168), 'digits_lost_XtX': np.float64(9.771259095671041)}
+Matrix 3 R2 = 1.0000000000
+Dependent set: ['+1.000*intercept -1.000*region=East -1.000*region=North -1.000*region=South -1.000*region=West  =  0']
+edalib.twin_columns on the dummies: {'pairs': [], 'dependent': [('r_East', 0.0), ('r_North', 0.0), ('r_South', 0.0), ('r_West', 0.0)], 'n_pairs': 0, 'n_dependent': 4}
+inv(X'X) on Matrix 2 raises nothing; max|beta| = 1.837e+04 R2 = -28.784707
+income/bmi sd ratio (the brief's figure) 53,027x
+sd income 248,695.00  sd bmi 4.6900  widest/narrowest 518,382x (income_household_pkr / insured)
