@@ -1,0 +1,4 @@
+r(crimes, population) = +0.935
+top 3 count ['Dunmere', 'Pellbrook', 'Grimsby']
+top 3 rate  ['Hollowfield', 'Netherby', 'Elmsworth']
+overlap 0; moved 3+ places: 7

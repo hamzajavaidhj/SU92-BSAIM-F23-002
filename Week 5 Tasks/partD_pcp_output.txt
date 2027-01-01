@@ -1,0 +1,17 @@
+['healthcare_access', 'cases_per_100k', 'urban_pct', 'median_age', 'gdp_pc']
+                   healthcare_access  cases_per_100k  ...  median_age  gdp_pc
+healthcare_access              1.000          -0.799  ...       0.796   0.365
+cases_per_100k                -0.799           1.000  ...      -0.587  -0.520
+urban_pct                      0.754          -0.619  ...       0.644   0.436
+median_age                     0.796          -0.587  ...       1.000   0.281
+gdp_pc                         0.365          -0.520  ...       0.281   1.000
+
+[5 rows x 5 columns]
+           gdp_pc  healthcare_access  urban_pct  median_age  cases_per_100k
+region                                                                     
+Andara    14748.4               52.1       47.8        31.0            98.4
+Borealis   3863.8               43.8       32.6        27.4           115.1
+Caldera    2091.9               40.7       40.7        25.3           111.2
+Dravira    4295.1               49.6       51.4        29.7           100.0
+Esperia    4176.1               50.5       47.9        27.8            97.1
+Fenwick    5620.6               52.9       48.5        30.5           103.1

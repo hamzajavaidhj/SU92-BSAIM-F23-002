@@ -1,0 +1,10 @@
+breaks [30.4 33.8 47.5 54.4 64.8 76.5] GVF 0.969
+outside 95% Poisson limits of the national rate: 20 of 24
+top rate code   district  cases      rate
+ D19 Sibbi East   1381 76.467331
+ D20     Tarmak    994 74.179104
+ D21     Ushkan    744 68.825162
+top count code district  cases      rate
+ D17  Qilabad   5588 50.957505
+ D13 Mehrabad   4048 63.979769
+ D09 Ilyaspur   3437 49.912867

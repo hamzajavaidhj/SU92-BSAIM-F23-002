@@ -1,0 +1,12 @@
+B1 sizes=(4.0, 2356) pt^2, area = 2356*pop/max(pop). Diameter ratio 24.3; area ratio 589 = population ratio 589
+B2 points within 0.3 of (3.1, 3.0): 427
+B2 points within 0.6 of (3.1, 3.0): 753
+B3 minmax  min 0.000 median 0.017 95th 0.090 max 1.000 second 0.106
+B3 zscore  min -0.362 median -0.225 95th 0.349 max 7.501 second 0.473
+B3 rank    min 0.017 median 0.508 95th 0.951 max 1.000 second 0.983
+B3 PCA PC1 67.5% PC2 16.2% together 83.7% missing 16.3%
+B4 northern four ['D19', 'D21', 'D22', 'D24']: spherical 10.51%, degrees 11.08%
+B4 most distorted D21: 2.147% -> 2.266% (+5.6%)
+B4 Mercator area inflation 1.24x to 1.49x, overall 1.34x, north/south 1.21
+B5 outside 95% limits: 1 of 40 ['U32']
+B5 9 vs 18 per 100k: 18 reaches the upper 95% limit at population 42,684 (about 50% power); 80% power needs 110,264
